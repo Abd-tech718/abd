@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Now</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Get tour name from URL
+    function getTourName() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get("tour") || "Tour Package";
+    }
+
+    // Fill tour name in form when page loads
+    window.onload = function() {
+      document.getElementById("tour").value = getTourName();
+    }
+  </script>
+</head>
+<body>
+  <h1>Book Your Tour</h1>
+
+  <form action="#" method="post" class="booking-form">
+    <label for="name">Full Name:</label><br>
+    <input type="text" id="name" name="name" required><br><br>
+
+    <label for="email">Email Address:</label><br>
+    <input type="email" id="email" name="email" required><br><br>
+
+    <label for="tour">Selected Tour:</label><br>
+    <input type="text" id="tour" name="tour" readonly><br><br>
+
+    <label for="date">Preferred Date:</label><br>
+    <input type="date" id="date" name="date" required><br><br>
+
+    <label for="guests">Number of Guests:</label><br>
+    <input type="number" id="guests" name="guests" min="1" value="1" required><br><br>
+
+    <button type="submit">Confirm Booking</button>
+  </form>
+</body>
+</html>

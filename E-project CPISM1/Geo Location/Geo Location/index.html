@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Location Tracker</title>
+  
+
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+
+  
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+    h1 {
+      margin: 20px 0;
+      font-size: 24px;
+    }
+    #info {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+    #map {
+      height: 500px;
+      width: 100%;
+    }
+    footer {
+      margin: 10px 0;
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <h1>Live Location Tracker</h1>
+  <p id="info">Fetching your live location...</p>
+  <div id="map"></div>
+  <footer>Powered by OpenStreetMap & Leaflet.js</footer>
+
+  <!-- Leaflet JS (without integrity) -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    crossorigin=""
+  ></script>
+
+  <!-- JavaScript -->
+  <script>
+    let map, marker;
+
+    // Initialize the map
+    function initMap() {
+      map = L.map('map').setView([0, 0], 2); // Default view
+      
+      // Add OpenStreetMap tiles
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors'
+      }).addTo(map);
+      
+      // Add marker at center
+      marker = L.marker([0, 0]).addTo(map);
+    }
+
+    // Track user location
+    function trackLocation() {
+      if (navigator.geolocation) {
+        navigator.geolocation.watchPosition(
+          (position) => {
+            const lat = position.coords.latitude;
+            const lng = position.coords.longitude;
+
+            const userLocation = [lat, lng];
+            map.setView(userLocation, 15); // Center map on user
+            marker.setLatLng(userLocation); // Move marker
+
+            document.getElementById('info').textContent = `Latitude: ${lat.toFixed(6)}, Longitude: ${lng.toFixed(6)}`;
+          },
+          (error) => {
+            const errorMessages = {
+              1: 'Permission denied. Allow location access.',
+              2: 'Position unavailable.',
+              3: 'Request timed out.',
+            };
+            document.getElementById('info').textContent =
+              errorMessages[error.code] || 'An unknown error occurred.';
+          }
+        );
+      } else {
+        document.getElementById('info').textContent =
+          'Geolocation is not supported by your browser.';
+      }
+    }
+
+    // Initialize map and location tracking
+    initMap();
+    trackLocation();
+  </script>
+</body>
+</html>
+
+
